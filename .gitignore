@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Bot de Instagram - dados de execução (não versionar)
+data/
+logs/
+*.pkl
+config/settings.local.yaml

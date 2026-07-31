@@ -1,0 +1,52 @@
+# Configuração do Bot de Instagram
+# As credenciais NÃO ficam aqui — configure INSTAGRAM_USERNAME e INSTAGRAM_PASSWORD no arquivo .env
+
+engine: selenium        # selenium | instabot
+headless: true           # true = roda o navegador sem interface gráfica
+dry_run: false            # true = simula as ações sem executá-las (recomendado para testar a config)
+timezone: America/Sao_Paulo
+
+# Janelas de horário em que o bot tem permissão para agir. Fora delas, ele apenas aguarda.
+schedule:
+  - days: [mon, tue, wed, thu, fri]
+    start: "08:00"
+    end: "12:00"
+  - days: [mon, tue, wed, thu, fri, sat, sun]
+    start: "18:00"
+    end: "22:30"
+
+actions:
+  like: true
+  follow: true
+  comment: false
+  unfollow:
+    enabled: false
+    after_days: 3        # dias após os quais o bot deixa de seguir quem ele mesmo seguiu
+
+targets:
+  hashtags:
+    - fotografia
+    - empreendedorismo
+  usernames: []           # perfis específicos para seguir (ex.: leads de nicho)
+  posts_per_source: 15    # quantos posts buscar por hashtag a cada ciclo
+
+comments:
+  templates:
+    - "Ótimo conteúdo! 🙌"
+    - "Muito bom, parabéns pelo trabalho! 👏"
+  blocklist_words:        # templates que contenham estas palavras são ignorados
+    - spam
+    - promo
+
+limits:
+  likes_per_hour: 30
+  likes_per_day: 200
+  follows_per_hour: 15
+  follows_per_day: 100
+  unfollows_per_day: 100
+  comments_per_hour: 10
+  comments_per_day: 60
+  delay_seconds_min: 20
+  delay_seconds_max: 75
+  long_break_every: 40         # a cada N ações, faz uma pausa mais longa
+  long_break_seconds: [300, 900]
